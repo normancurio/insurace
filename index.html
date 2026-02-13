@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康险长险业务系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/modules.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="top-nav-left">
+            <div class="logo">
+                <i class="fas fa-shield-heart"></i>
+                <span>健康险长险业务系统</span>
+            </div>
+        </div>
+        <div class="top-nav-center">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="搜索保单号、客户名称、身份证号...">
+            </div>
+        </div>
+        <div class="top-nav-right">
+            <div class="nav-item" title="消息通知">
+                <i class="fas fa-bell"></i>
+                <span class="badge">5</span>
+            </div>
+            <div class="nav-item" title="待办任务">
+                <i class="fas fa-tasks"></i>
+                <span class="badge">12</span>
+            </div>
+            <div class="nav-item" title="系统设置">
+                <i class="fas fa-cog"></i>
+            </div>
+            <div class="user-info">
+                <div class="avatar">张</div>
+                <span class="user-name">张明远</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">工作台</div>
+                    <a class="nav-link active" data-page="dashboard" onclick="navigateTo('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>业务仪表盘</span>
+                    </a>
+                    <a class="nav-link" data-page="workbench" onclick="navigateTo('workbench')">
+                        <i class="fas fa-desktop"></i>
+                        <span>工作台管理</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">保单服务</div>
+                    <a class="nav-link" data-page="policy-issue" onclick="navigateTo('policy-issue')">
+                        <i class="fas fa-file-signature"></i>
+                        <span>保单签发</span>
+                    </a>
+                    <a class="nav-link" data-page="policy-maintain" onclick="navigateTo('policy-maintain')">
+                        <i class="fas fa-file-pen"></i>
+                        <span>保全管理</span>
+                    </a>
+                    <a class="nav-link" data-page="policy-benefit" onclick="navigateTo('policy-benefit')">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                        <span>给付管理</span>
+                    </a>
+                    <a class="nav-link" data-page="policy-renewal" onclick="navigateTo('policy-renewal')">
+                        <i class="fas fa-rotate"></i>
+                        <span>续期管理</span>
+                    </a>
+                    <a class="nav-link" data-page="policy-terminate" onclick="navigateTo('policy-terminate')">
+                        <i class="fas fa-file-circle-xmark"></i>
+                        <span>保单终止</span>
+                    </a>
+                    <a class="nav-link" data-page="policy-reinstate" onclick="navigateTo('policy-reinstate')">
+                        <i class="fas fa-file-circle-check"></i>
+                        <span>保单失复效</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">核保管理</div>
+                    <a class="nav-link" data-page="uw-collect" onclick="navigateTo('uw-collect')">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>投保信息收集</span>
+                    </a>
+                    <a class="nav-link" data-page="uw-review" onclick="navigateTo('uw-review')">
+                        <i class="fas fa-user-check"></i>
+                        <span>资格审核</span>
+                    </a>
+                    <a class="nav-link" data-page="uw-premium" onclick="navigateTo('uw-premium')">
+                        <i class="fas fa-calculator"></i>
+                        <span>保费测算</span>
+                    </a>
+                    <a class="nav-link" data-page="uw-underwrite" onclick="navigateTo('uw-underwrite')">
+                        <i class="fas fa-stamp"></i>
+                        <span>核保审批</span>
+                    </a>
+                    <a class="nav-link" data-page="uw-rules" onclick="navigateTo('uw-rules')">
+                        <i class="fas fa-gavel"></i>
+                        <span>核保规则管理</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">理赔精算</div>
+                    <a class="nav-link" data-page="claim-register" onclick="navigateTo('claim-register')">
+                        <i class="fas fa-file-medical"></i>
+                        <span>收单/对接</span>
+                    </a>
+                    <a class="nav-link" data-page="claim-assess" onclick="navigateTo('claim-assess')">
+                        <i class="fas fa-magnifying-glass-dollar"></i>
+                        <span>自动理算</span>
+                    </a>
+                    <a class="nav-link" data-page="claim-settle" onclick="navigateTo('claim-settle')">
+                        <i class="fas fa-money-check-dollar"></i>
+                        <span>支付结算</span>
+                    </a>
+                    <a class="nav-link" data-page="claim-reserve" onclick="navigateTo('claim-reserve')">
+                        <i class="fas fa-piggy-bank"></i>
+                        <span>准备金管理</span>
+                    </a>
+                    <a class="nav-link" data-page="claim-fwa" onclick="navigateTo('claim-fwa')">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>FWA反欺诈</span>
+                    </a>
+                    <a class="nav-link" data-page="claim-blacklist" onclick="navigateTo('claim-blacklist')">
+                        <i class="fas fa-ban"></i>
+                        <span>黑名单管理</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">账户管理</div>
+                    <a class="nav-link" data-page="acct-product" onclick="navigateTo('acct-product')">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>产品设立</span>
+                    </a>
+                    <a class="nav-link" data-page="acct-policy" onclick="navigateTo('acct-policy')">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>保单建立</span>
+                    </a>
+                    <a class="nav-link" data-page="acct-payment" onclick="navigateTo('acct-payment')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>缴费管理</span>
+                    </a>
+                    <a class="nav-link" data-page="acct-payout" onclick="navigateTo('acct-payout')">
+                        <i class="fas fa-building-columns"></i>
+                        <span>支付管理</span>
+                    </a>
+                    <a class="nav-link" data-page="acct-invest" onclick="navigateTo('acct-invest')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>投资变更</span>
+                    </a>
+                    <a class="nav-link" data-page="acct-employee" onclick="navigateTo('acct-employee')">
+                        <i class="fas fa-users-gear"></i>
+                        <span>员工账户变更</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">客户服务</div>
+                    <a class="nav-link" data-page="cs-consult" onclick="navigateTo('cs-consult')">
+                        <i class="fas fa-headset"></i>
+                        <span>咨询受托</span>
+                    </a>
+                    <a class="nav-link" data-page="cs-complaint" onclick="navigateTo('cs-complaint')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>投诉管理</span>
+                    </a>
+                    <a class="nav-link" data-page="cs-vas" onclick="navigateTo('cs-vas')">
+                        <i class="fas fa-star"></i>
+                        <span>增值服务</span>
+                    </a>
+                    <a class="nav-link" data-page="cs-experience" onclick="navigateTo('cs-experience')">
+                        <i class="fas fa-heart"></i>
+                        <span>客户体验管理</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">系统支撑</div>
+                    <a class="nav-link" data-page="sys-workflow" onclick="navigateTo('sys-workflow')">
+                        <i class="fas fa-diagram-project"></i>
+                        <span>业务流程管理</span>
+                    </a>
+                    <a class="nav-link" data-page="sys-risk" onclick="navigateTo('sys-risk')">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <span>风险管理</span>
+                    </a>
+                    <a class="nav-link" data-page="sys-data" onclick="navigateTo('sys-data')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>数据分析</span>
+                    </a>
+                    <a class="nav-link" data-page="sys-report" onclick="navigateTo('sys-report')">
+                        <i class="fas fa-file-lines"></i>
+                        <span>报表管理</span>
+                    </a>
+                    <a class="nav-link" data-page="sys-rules" onclick="navigateTo('sys-rules')">
+                        <i class="fas fa-sliders"></i>
+                        <span>规则管理</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="content" id="content">
+            <!-- 页面内容由JS动态加载 -->
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/policy.js"></script>
+    <script src="js/underwriting.js"></script>
+    <script src="js/claims.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>
